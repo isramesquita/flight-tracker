@@ -1,0 +1,9 @@
+[
+  { "code": "VIE", "name": "Viena", "cost": 0 },
+  { "code": "BTS", "name": "Bratislava", "cost": 20 },
+  { "code": "PRG", "name": "Praga", "cost": 20 },
+  { "code": "BUD", "name": "Budapeste", "cost": 30 },
+  { "code": "MUC", "name": "Munique", "cost": 50 },
+  { "code": "LIS", "name": "Lisboa", "cost": 120 },
+  { "code": "OPO", "name": "Porto", "cost": 120 }
+]

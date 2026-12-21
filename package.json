@@ -1,0 +1,20 @@
+{
+  "name": "flight-tracker",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Monitor gratuito (€0/mês) de preços de voos com Travelpayouts API v3, GitHub Actions, Telegram e painel mobile-first.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test scanner/tests/*.test.mjs",
+    "scan": "node scanner/index.mjs --group=all",
+    "scan:short": "node scanner/index.mjs --group=curtas",
+    "scan:long": "node scanner/index.mjs --group=longas",
+    "scan:dry": "node scanner/index.mjs --group=all --dry-run",
+    "scan:mock": "node scanner/index.mjs --group=all --mock --dry-run",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build"
+  }
+}
