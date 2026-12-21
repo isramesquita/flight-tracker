@@ -192,7 +192,7 @@ export async function fetchPricesForDates(
  * Consulta /aviasales/v3/grouped_prices (calendário mensal para voos longos).
  */
 export async function fetchGroupedPrices(
-  { origin, destination, groupBy = 'month', currency = 'eur' },
+  { origin, destination, groupBy = 'month', currency = 'eur', tripDuration },
   { token, marker = '', fetchImpl = fetch, now = new Date() } = {}
 ) {
   const qs = new URLSearchParams({
@@ -200,7 +200,11 @@ export async function fetchGroupedPrices(
     destination,
     group_by: groupBy,
     currency,
+    one_way: 'false',
   });
+  if (Number.isFinite(tripDuration) && tripDuration > 0) {
+    qs.set('trip_duration', String(Math.round(tripDuration)));
+  }
   const url = `${API_BASE}/aviasales/v3/grouped_prices?${qs.toString()}`;
   const json = await fetchJsonWithRetry(url, { token, fetchImpl });
   const rawMap = json?.data && typeof json.data === 'object' ? json.data : {};

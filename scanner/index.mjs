@@ -72,6 +72,24 @@ function getLast30DailyPrices(history, alertId, today) {
 }
 
 /**
+ * Executa tarefas assíncronas com concorrência máxima controlada.
+ */
+async function mapWithConcurrency(items, limit, fn) {
+  const results = new Array(items.length);
+  let nextIdx = 0;
+  async function worker() {
+    while (nextIdx < items.length) {
+      const i = nextIdx;
+      nextIdx += 1;
+      results[i] = await fn(items[i], i);
+    }
+  }
+  const workers = Array.from({ length: Math.min(limit, items.length) }, () => worker());
+  await Promise.all(workers);
+  return results;
+}
+
+/**
  * Executa a busca e avaliação de um alerta específico.
  */
 async function scanAlert({ alert, api, airportsMap, today, history }) {
@@ -125,14 +143,11 @@ async function scanAlert({ alert, api, airportsMap, today, history }) {
   const retLegs = [];
   const monthlyByMonth = new Map();
 
-  const depMonths =
-    alert.type === 'longa'
-      ? [''] // v3 sem departure_at traz os mais baratos em todo o horizonte; grouped_prices cobre o calendário mensal
-      : listMonthsInRange(win.depFrom, win.depTo).slice(0, 5);
-  const retMonths =
-    alert.type === 'longa'
-      ? ['']
-      : listMonthsInRange(win.retFrom, win.retTo).slice(0, 5);
+  // Na v3, omitir departure_at com limit=100 traz os mais baratos de todo o horizonte
+  // (em evento com datas fixas, filtramos direto pelos meses da janela para maior precisão).
+  const isEvent = alert.windowMode === 'datas';
+  const depMonths = isEvent ? listMonthsInRange(win.depFrom, win.depTo).slice(0, 2) : [''];
+  const retMonths = isEvent ? listMonthsInRange(win.retFrom, win.retTo).slice(0, 2) : [''];
 
   const pairs = [];
   for (const origin of alert.origins || []) {
@@ -141,25 +156,29 @@ async function scanAlert({ alert, api, airportsMap, today, history }) {
     }
   }
 
+  const jobs = [];
+
   // 1) Roundtrip combinadas
   if (tripMode === 'both' || tripMode === 'roundtrip') {
     for (const [origin, destination] of pairs) {
       for (const month of depMonths) {
-        try {
-          const raw = await api.fetchPricesForDates({
-            origin,
-            destination,
-            departureAt: month,
-            oneWay: false,
-            limit: 100,
-          });
-          for (const item of raw) {
-            if (!filterRoundtrip(item, alert, today)) continue;
-            roundtripOffers.push(enrichRoundtripOffer(item, alert, airportsMap));
+        jobs.push(async () => {
+          try {
+            const raw = await api.fetchPricesForDates({
+              origin,
+              destination,
+              departureAt: month,
+              oneWay: false,
+              limit: 100,
+            });
+            for (const item of raw) {
+              if (!filterRoundtrip(item, alert, today)) continue;
+              roundtripOffers.push(enrichRoundtripOffer(item, alert, airportsMap));
+            }
+          } catch (err) {
+            errors.push(`RT ${origin}→${destination}${month ? ` (${month})` : ''}: ${err.message}`);
           }
-        } catch (err) {
-          errors.push(`RT ${origin}→${destination}${month ? ` (${month})` : ''}: ${err.message}`);
-        }
+        });
       }
     }
   }
@@ -168,63 +187,73 @@ async function scanAlert({ alert, api, airportsMap, today, history }) {
   if (tripMode === 'both' || tripMode === 'separate') {
     for (const [origin, destination] of pairs) {
       for (const month of depMonths) {
-        try {
-          const rawOut = await api.fetchPricesForDates({
-            origin,
-            destination,
-            departureAt: month,
-            oneWay: true,
-            limit: 100,
-          });
-          for (const leg of rawOut) {
-            if (filterLeg(leg, alert, today, 'out')) outLegs.push(leg);
+        jobs.push(async () => {
+          try {
+            const rawOut = await api.fetchPricesForDates({
+              origin,
+              destination,
+              departureAt: month,
+              oneWay: true,
+              limit: 100,
+            });
+            for (const leg of rawOut) {
+              if (filterLeg(leg, alert, today, 'out')) outLegs.push(leg);
+            }
+          } catch (err) {
+            errors.push(`OW ida ${origin}→${destination}${month ? ` (${month})` : ''}: ${err.message}`);
           }
-        } catch (err) {
-          errors.push(`OW ida ${origin}→${destination}${month ? ` (${month})` : ''}: ${err.message}`);
-        }
+        });
       }
 
       for (const month of retMonths) {
-        try {
-          const rawRet = await api.fetchPricesForDates({
-            origin: destination,
-            destination: origin,
-            departureAt: month,
-            oneWay: true,
-            limit: 100,
-          });
-          for (const leg of rawRet) {
-            if (filterLeg(leg, alert, today, 'ret')) retLegs.push(leg);
+        jobs.push(async () => {
+          try {
+            const rawRet = await api.fetchPricesForDates({
+              origin: destination,
+              destination: origin,
+              departureAt: month,
+              oneWay: true,
+              limit: 100,
+            });
+            for (const leg of rawRet) {
+              if (filterLeg(leg, alert, today, 'ret')) retLegs.push(leg);
+            }
+          } catch (err) {
+            errors.push(`OW volta ${destination}→${origin}${month ? ` (${month})` : ''}: ${err.message}`);
           }
-        } catch (err) {
-          errors.push(`OW volta ${destination}→${origin}${month ? ` (${month})` : ''}: ${err.message}`);
-        }
+        });
       }
     }
   }
 
   // 3) Grade mensal para voos longos (Rio, Auckland)
   if (alert.type === 'longa') {
+    const tripDuration = Math.round(((alert.nightsFrom || 14) + (alert.nightsTo || 14)) / 2);
     for (const [origin, destination] of pairs) {
-      try {
-        const grouped = await api.fetchGroupedPrices({
-          origin,
-          destination,
-          groupBy: 'month',
-        });
-        for (const g of grouped) {
-          const groundCost = airportsMap.get(origin)?.cost || 0;
-          const total = Math.round(g.price + groundCost);
-          const prev = monthlyByMonth.get(g.month);
-          if (!prev || total < prev.total) {
-            monthlyByMonth.set(g.month, { ...g, origin, total, groundCost });
+      jobs.push(async () => {
+        try {
+          const grouped = await api.fetchGroupedPrices({
+            origin,
+            destination,
+            groupBy: 'month',
+            tripDuration,
+          });
+          for (const g of grouped) {
+            const groundCost = airportsMap.get(origin)?.cost || 0;
+            const total = Math.round(g.price + groundCost);
+            const prev = monthlyByMonth.get(g.month);
+            if (!prev || total < prev.total) {
+              monthlyByMonth.set(g.month, { ...g, origin, total, groundCost });
+            }
           }
+        } catch (err) {
+          errors.push(`Mensal ${origin}→${destination}: ${err.message}`);
         }
-      } catch (err) {
-        errors.push(`Mensal ${origin}→${destination}: ${err.message}`);
-      }
+      });
     }
   }
+
+  await mapWithConcurrency(jobs, 6, (fn) => fn());
 
   const separateOffers =
     tripMode === 'both' || tripMode === 'separate'
