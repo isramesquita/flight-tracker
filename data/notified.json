@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "alertId": "portugal",
+    "origin": "VIE",
+    "destination": "OPO",
+    "returnOrigin": "LIS",
+    "returnDestination": "VIE",
+    "departureDate": "2027-02-11",
+    "total": 94,
+    "sentAt": "2026-12-21"
+  },
+  {
+    "alertId": "londres",
+    "origin": "PRG",
+    "destination": "LTN",
+    "returnOrigin": "LGW",
+    "returnDestination": "VIE",
+    "departureDate": "2027-01-29",
+    "total": 80,
+    "sentAt": "2026-12-21"
+  },
+  {
+    "alertId": "londres",
+    "origin": "BUD",
+    "destination": "LTN",
+    "returnOrigin": "LGW",
+    "returnDestination": "PRG",
+    "departureDate": "2027-03-04",
+    "total": 80,
+    "sentAt": "2026-12-21"
+  },
+  {
+    "alertId": "londres",
+    "origin": "PRG",
+    "destination": "LGW",
+    "returnOrigin": "LTN",
+    "returnDestination": "PRG",
+    "departureDate": "2027-01-07",
+    "total": 80,
+    "sentAt": "2026-12-21"
+  }
+]

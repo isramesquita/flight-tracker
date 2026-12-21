@@ -1,4 +1,95 @@
 {
-  "daily": {},
-  "findings": []
+  "daily": {
+    "portugal": [
+      {
+        "date": "2026-12-21",
+        "price": 94,
+        "bookingType": "separate"
+      }
+    ],
+    "londres": [
+      {
+        "date": "2026-12-21",
+        "price": 80,
+        "bookingType": "separate"
+      }
+    ],
+    "amxbx419h": [
+      {
+        "date": "2026-12-21",
+        "price": 229,
+        "bookingType": "roundtrip"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "date": "2026-12-21",
+      "at": "2026-12-21T23:46:23+01:00",
+      "alertId": "londres",
+      "alertName": "Londres",
+      "total": 80,
+      "origin": "PRG",
+      "destination": "LGW",
+      "returnOrigin": "LTN",
+      "returnDestination": "PRG",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-01-07",
+      "returnDate": "2027-01-12",
+      "url": "https://www.aviasales.com/search/PRG0701LGW1?t=W917993631001799366100000110PRGLGW_19ed919285cc7ce9b769503e886f65c0_2752&search_date=17122026&expected_price_uuid=01a2862e-8f5a-8040-a36d-05e20c1675cb&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=dofa5NykWD0_jtupxU5Ckw&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=31&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LTN1201PRG1?t=W917997600001799770800000120LTNPRG_1f76271ff3c91859b6956eb8aa739ab8_2575&search_date=19122026&expected_price_uuid=01a290b4-3bdb-8040-af4a-dda28771f8df&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=rvOvLS5vOjZl4NcPPOgNWw&origin_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=29&marker=827144"
+    },
+    {
+      "date": "2026-12-21",
+      "at": "2026-12-21T23:46:23+01:00",
+      "alertId": "londres",
+      "alertName": "Londres",
+      "total": 80,
+      "origin": "BUD",
+      "destination": "LTN",
+      "returnOrigin": "LGW",
+      "returnDestination": "PRG",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-03-04",
+      "returnDate": "2027-03-08",
+      "url": "https://www.aviasales.com/search/BUD0403LTN1?t=W618041814001804187700000165BUDLTN_a3d13d4248e57f79312a8b46e98a4fdc_1988&search_date=15122026&expected_price_uuid=01a278b2-9183-8030-a682-f6cf017962fb&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=MnAiNn1qKN5s96hAOMcfDQ&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=22&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LGW0803PRG1?t=U218044922001804503000000120LGWPRG_838ec5a0ff39d504fcea6897297b2c43_2960&search_date=21122026&expected_price_uuid=01a29914-9508-8030-ef3b-99cb43afca52&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=sREgxrmPp9BDy3Hs6yB1Bw&origin_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=33&marker=827144"
+    },
+    {
+      "date": "2026-12-21",
+      "at": "2026-12-21T23:46:23+01:00",
+      "alertId": "londres",
+      "alertName": "Londres",
+      "total": 80,
+      "origin": "PRG",
+      "destination": "LTN",
+      "returnOrigin": "LGW",
+      "returnDestination": "VIE",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-02-01",
+      "url": "https://www.aviasales.com/search/PRG2901LTN1?t=W918012627001801266900000130PRGLTN_0cc51fbd47b80b5d6e0e9c4f7d234d32_2596&search_date=15122026&expected_price_uuid=01a278c8-fa4a-8030-e1aa-d5e870c5e0a9&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=zzdo0hdSJePP1VEXGKr3wg&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=29&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LGW0102VIE1?t=U218014919001801503600000135LGWVIE_4188e59ff99f71811003c641ef0be80f_3653&search_date=17122026&expected_price_uuid=01a283c1-8603-8031-2c03-796bcb800486&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=Yjc5VmN_Ju4NS-NO4Ee0mA&origin_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=41&marker=827144"
+    },
+    {
+      "date": "2026-12-21",
+      "at": "2026-12-21T23:46:23+01:00",
+      "alertId": "portugal",
+      "alertName": "Portugal",
+      "total": 94,
+      "origin": "VIE",
+      "destination": "OPO",
+      "returnOrigin": "LIS",
+      "returnDestination": "VIE",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-02-11",
+      "returnDate": "2027-02-15",
+      "url": "https://www.aviasales.com/search/VIE1102OPO1?t=FR18023724001802476200001790VIEBGYOPO_9d93aa9d06ec73b4efe6e787883b5d18_3945&search_date=18122026&expected_price_uuid=01a289ae-7e52-8031-6e97-d5996fba332e&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=OqIdq6RRNBB3s1Maa93JZg&expected_price_source=share&expected_price_currency=eur&expected_price=44&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LIS1502VIE1?t=FR18026874001802703600000210LISVIE_e30fb1c672cab11886a2ea098b3e8851_4419&search_date=21122026&expected_price_uuid=01a299a9-54bf-8031-2655-0aa1870667ed&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=1fVgXcMaraQkEymPcc8_6g&expected_price_source=share&expected_price_currency=eur&expected_price=50&marker=827144"
+    }
+  ]
 }
