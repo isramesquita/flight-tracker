@@ -68,5 +68,62 @@
     "departureDate": "2027-01-29",
     "total": 78,
     "sentAt": "2026-12-22"
+  },
+  {
+    "alertId": "explorar",
+    "origin": "PRG",
+    "destination": "MXP",
+    "cityDestination": "MIL",
+    "departureDate": "2027-02-12",
+    "total": 52,
+    "sentAt": "2026-12-22"
+  },
+  {
+    "alertId": "explorar",
+    "origin": "BTS",
+    "destination": "SKP",
+    "cityDestination": "SKP",
+    "departureDate": "2027-01-21",
+    "total": 54,
+    "sentAt": "2026-12-22"
+  },
+  {
+    "alertId": "explorar",
+    "origin": "BUD",
+    "destination": "KRK",
+    "cityDestination": "KRK",
+    "departureDate": "2027-01-15",
+    "total": 59,
+    "sentAt": "2026-12-22"
+  },
+  {
+    "alertId": "rio",
+    "origin": "VIE",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "VIE",
+    "departureDate": "2027-03-01",
+    "total": 833,
+    "sentAt": "2026-12-22"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-09-14",
+    "total": 836,
+    "sentAt": "2026-12-22"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-05-01",
+    "total": 846,
+    "sentAt": "2026-12-22"
   }
 ]
