@@ -56,6 +56,11 @@
         "date": "2026-12-22",
         "price": 52,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-23",
+        "price": 61,
+        "bookingType": "roundtrip"
       }
     ],
     "rio": [
@@ -63,10 +68,73 @@
         "date": "2026-12-22",
         "price": 833,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-23",
+        "price": 833,
+        "bookingType": "roundtrip"
+      }
+    ],
+    "auckland": [
+      {
+        "date": "2026-12-23",
+        "price": 1517,
+        "bookingType": "roundtrip"
       }
     ]
   },
   "findings": [
+    {
+      "date": "2026-12-23",
+      "at": "2026-12-23T18:55:42+01:00",
+      "alertId": "rio",
+      "alertName": "Rio",
+      "total": 873,
+      "origin": "LIS",
+      "destination": "GIG",
+      "returnOrigin": "GIG",
+      "returnDestination": "VIE",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-02-10",
+      "returnDate": "2027-03-02",
+      "url": "https://www.aviasales.com/search/LIS1002RIO1?t=IB18022410001802376000002430LISMADGRUVCPGIG_462b402452f72a24c7a11e6b7efeb5f6_33932&search_date=23122026&expected_price_uuid=01a2a2fa-5f57-8040-27af-cbc34ffbef3c&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=emoIRkeUZCKMUi9h6VITXA&expected_price_source=share&expected_price_currency=eur&expected_price=387&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/RIO0203VIE1?t=AV18040062001804151700002185GIGBOGLHRSTNVIE_798a38872bf160d50457821ce360b74c_38176&search_date=17122026&expected_price_uuid=01a28388-180e-8040-a069-77605c9b2a70&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=qcBu9HXew3LCUPoSPFohhw&expected_price_source=share&expected_price_currency=eur&expected_price=426&marker=827144"
+    },
+    {
+      "date": "2026-12-23",
+      "at": "2026-12-23T18:55:42+01:00",
+      "alertId": "rio",
+      "alertName": "Rio",
+      "total": 873,
+      "origin": "VIE",
+      "destination": "GIG",
+      "returnOrigin": "GIG",
+      "returnDestination": "VIE",
+      "isOpenJaw": false,
+      "bookingType": "roundtrip",
+      "departureDate": "2027-04-17",
+      "returnDate": "2027-05-01",
+      "url": "https://www.aviasales.com/search/VIE1704RIO01051?t=LA18079452001807984200000950VIEMADGIG18091998001809284400001110GIGMADVIE_6812d0af265b895012be7ea59951f818_76947&search_date=23122026&expected_price_uuid=01a2a1c2-9198-8030-e0eb-95f59a984f79&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=SuOcIeGKZUCWBvkzfOKRpA&expected_price_source=share&expected_price_currency=eur&expected_price=873&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/VIE1704RIO01051?t=LA18079452001807984200000950VIEMADGIG18091998001809284400001110GIGMADVIE_6812d0af265b895012be7ea59951f818_76947&search_date=23122026&expected_price_uuid=01a2a1c2-9198-8030-e0eb-95f59a984f79&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=SuOcIeGKZUCWBvkzfOKRpA&expected_price_source=share&expected_price_currency=eur&expected_price=873&marker=827144"
+    },
+    {
+      "date": "2026-12-23",
+      "at": "2026-12-23T18:55:42+01:00",
+      "alertId": "rio",
+      "alertName": "Rio",
+      "total": 852,
+      "origin": "VIE",
+      "destination": "GIG",
+      "returnOrigin": "GIG",
+      "returnDestination": "VIE",
+      "isOpenJaw": false,
+      "bookingType": "roundtrip",
+      "departureDate": "2027-03-23",
+      "returnDate": "2027-04-06",
+      "url": "https://www.aviasales.com/search/VIE2303RIO06041?t=KL18057846001805827200000950VIEAMSGIG18069891001807102500001590GIGGRUMADVIE_968a8ed8a08113ec2ce117a0cdfbe3fb_75609&search_date=19122026&expected_price_uuid=01a29021-a8d1-8030-2a87-69f50b845e3c&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=fUMdqLokLcCCzVlnh1itNA&expected_price_source=share&expected_price_currency=eur&expected_price=852&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/VIE2303RIO06041?t=KL18057846001805827200000950VIEAMSGIG18069891001807102500001590GIGGRUMADVIE_968a8ed8a08113ec2ce117a0cdfbe3fb_75609&search_date=19122026&expected_price_uuid=01a29021-a8d1-8030-2a87-69f50b845e3c&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=fUMdqLokLcCCzVlnh1itNA&expected_price_source=share&expected_price_currency=eur&expected_price=852&marker=827144"
+    },
     {
       "date": "2026-12-23",
       "at": "2026-12-23T15:18:24+01:00",

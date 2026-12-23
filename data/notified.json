@@ -195,5 +195,35 @@
     "departureDate": "2027-01-28",
     "total": 85,
     "sentAt": "2026-12-23"
+  },
+  {
+    "alertId": "rio",
+    "origin": "VIE",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "VIE",
+    "departureDate": "2027-03-23",
+    "total": 852,
+    "sentAt": "2026-12-23"
+  },
+  {
+    "alertId": "rio",
+    "origin": "VIE",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "VIE",
+    "departureDate": "2027-04-17",
+    "total": 873,
+    "sentAt": "2026-12-23"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "VIE",
+    "departureDate": "2027-02-10",
+    "total": 873,
+    "sentAt": "2026-12-23"
   }
 ]
