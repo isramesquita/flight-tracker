@@ -225,5 +225,25 @@
     "departureDate": "2027-02-10",
     "total": 873,
     "sentAt": "2026-12-23"
+  },
+  {
+    "alertId": "londres",
+    "origin": "PRG",
+    "destination": "LGW",
+    "returnOrigin": "LGW",
+    "returnDestination": "BUD",
+    "departureDate": "2027-01-29",
+    "total": 88,
+    "sentAt": "2026-12-24"
+  },
+  {
+    "alertId": "londres",
+    "origin": "PRG",
+    "destination": "LGW",
+    "returnOrigin": "LGW",
+    "returnDestination": "PRG",
+    "departureDate": "2027-01-15",
+    "total": 92,
+    "sentAt": "2026-12-24"
   }
 ]

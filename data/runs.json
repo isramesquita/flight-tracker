@@ -1,5 +1,15 @@
 [
   {
+    "at": "2026-12-24T00:29:20+01:00",
+    "group": "curtas",
+    "durationMs": 3347,
+    "alertsChecked": 4,
+    "findingsCount": 1,
+    "errorCount": 0,
+    "errors": [],
+    "isMock": false
+  },
+  {
     "at": "2026-12-23T18:55:42+01:00",
     "group": "longas",
     "durationMs": 6464,

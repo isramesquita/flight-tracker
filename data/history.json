@@ -15,6 +15,11 @@
         "date": "2026-12-23",
         "price": 74,
         "bookingType": "separate"
+      },
+      {
+        "date": "2026-12-24",
+        "price": 74,
+        "bookingType": "separate"
       }
     ],
     "londres": [
@@ -31,6 +36,11 @@
       {
         "date": "2026-12-23",
         "price": 77,
+        "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-24",
+        "price": 78,
         "bookingType": "roundtrip"
       }
     ],
@@ -84,6 +94,40 @@
     ]
   },
   "findings": [
+    {
+      "date": "2026-12-24",
+      "at": "2026-12-24T00:29:20+01:00",
+      "alertId": "londres",
+      "alertName": "Londres",
+      "total": 92,
+      "origin": "PRG",
+      "destination": "LGW",
+      "returnOrigin": "LGW",
+      "returnDestination": "PRG",
+      "isOpenJaw": false,
+      "bookingType": "roundtrip",
+      "departureDate": "2027-01-15",
+      "returnDate": "2027-01-18",
+      "url": "https://www.aviasales.com/search/PRG1501LGW18011?t=W918000372001800041400000130PRGLGW18002544001800265200000120LGWPRG_a5b5495fd14d9a4b08129bf1fc5e6f21_6408&search_date=20122026&expected_price_uuid=01a29380-b6b0-8031-61c6-50ae179e247a&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH1%7CR1%7CTBC0&itinerary_key=zAO3Sgzp3fgoF3jSF2sYkw&origin_airports=1&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=72&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/PRG1501LGW18011?t=W918000372001800041400000130PRGLGW18002544001800265200000120LGWPRG_a5b5495fd14d9a4b08129bf1fc5e6f21_6408&search_date=20122026&expected_price_uuid=01a29380-b6b0-8031-61c6-50ae179e247a&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH1%7CR1%7CTBC0&itinerary_key=zAO3Sgzp3fgoF3jSF2sYkw&origin_airports=1&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=72&marker=827144"
+    },
+    {
+      "date": "2026-12-24",
+      "at": "2026-12-24T00:29:20+01:00",
+      "alertId": "londres",
+      "alertName": "Londres",
+      "total": 88,
+      "origin": "PRG",
+      "destination": "LGW",
+      "returnOrigin": "LGW",
+      "returnDestination": "BUD",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-01-29",
+      "returnDate": "2027-01-31",
+      "url": "https://www.aviasales.com/search/PRG2901LGW1?t=W918012468001801251000000130PRGLGW_bf0bebad5548e3d2ca06bf3fc17bdea2_2357&search_date=22122026&expected_price_uuid=01a29d58-ef83-8031-6c28-e6dc050d8d91&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=lZ8PpXIExTQ8A_liu4mmig&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=27&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LGW3101BUD1?t=U218014136001801426200000150LGWBUD_87356806f5975d5ad86704374d7bd51d_3188&search_date=21122026&expected_price_uuid=01a29a34-c95c-8030-a0d7-31fd000dfcae&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=QfbCUxu9T-1qmTip7tc0-w&origin_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=36&marker=827144"
+    },
     {
       "date": "2026-12-23",
       "at": "2026-12-23T18:55:42+01:00",
