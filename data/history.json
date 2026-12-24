@@ -96,6 +96,23 @@
   "findings": [
     {
       "date": "2026-12-24",
+      "at": "2026-12-24T15:19:54+01:00",
+      "alertId": "londres",
+      "alertName": "Londres",
+      "total": 92,
+      "origin": "PRG",
+      "destination": "LTN",
+      "returnOrigin": "LGW",
+      "returnDestination": "VIE",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-02-12",
+      "returnDate": "2027-02-16",
+      "url": "https://www.aviasales.com/search/PRG1202LTN1?t=U218024657001802469600000125PRGLTN_834478cbc94077305302e0276df55c35_2347&search_date=22122026&expected_price_uuid=01a29ee6-dd5f-8031-25c6-0ce673a3a012&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=zXvBgZQQUgbxJk4Q1LtYQg&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=27&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LGW1602VIE1?t=U218027603001802943000002985LGWLINMXPVIE_f6d8a46fbb92bb042ba4ac023c6c6a22_4843&search_date=22122026&expected_price_uuid=01a29eea-6ae9-8030-26c3-5daa66e3f2df&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=Dsq5iCIAWOtOuNLOdrxfZA&origin_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=55&marker=827144"
+    },
+    {
+      "date": "2026-12-24",
       "at": "2026-12-24T00:29:20+01:00",
       "alertId": "londres",
       "alertName": "Londres",
