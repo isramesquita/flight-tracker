@@ -275,5 +275,15 @@
     "departureDate": "2027-02-10",
     "total": 896,
     "sentAt": "2026-12-24"
+  },
+  {
+    "alertId": "portugal",
+    "origin": "PRG",
+    "destination": "LIS",
+    "returnOrigin": "OPO",
+    "returnDestination": "VIE",
+    "departureDate": "2027-01-21",
+    "total": 98,
+    "sentAt": "2026-12-25"
   }
 ]

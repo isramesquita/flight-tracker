@@ -20,6 +20,11 @@
         "date": "2026-12-24",
         "price": 74,
         "bookingType": "separate"
+      },
+      {
+        "date": "2026-12-25",
+        "price": 74,
+        "bookingType": "separate"
       }
     ],
     "londres": [
@@ -40,6 +45,11 @@
       },
       {
         "date": "2026-12-24",
+        "price": 78,
+        "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-25",
         "price": 78,
         "bookingType": "roundtrip"
       }
@@ -109,6 +119,23 @@
     ]
   },
   "findings": [
+    {
+      "date": "2026-12-25",
+      "at": "2026-12-25T00:14:12+01:00",
+      "alertId": "portugal",
+      "alertName": "Portugal",
+      "total": 98,
+      "origin": "PRG",
+      "destination": "LIS",
+      "returnOrigin": "OPO",
+      "returnDestination": "VIE",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "url": "https://www.aviasales.com/search/PRG2101LIS1?t=FR18005601001800747900003190PRGSTNLIS_bec954cb8fc42fda6edb44d69d1cf672_4040&search_date=23122026&expected_price_uuid=01a2a4e3-9674-8030-27c7-c9d62bc847e5&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=LvnY60E0NAJpwd8shAMfBQ&expected_price_source=share&expected_price_currency=eur&expected_price=46&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/OPO2401VIE1?t=FR18007722001800787500000195OPOVIE_b8e8ab6a585f095e1a3a09e2fb6ccaef_3714&search_date=24122026&expected_price_uuid=01a2a9df-32f2-8030-e83c-11b18550ad84&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=BE9LYNe8Y3nV_hE4L3tW2Q&expected_price_source=share&expected_price_currency=eur&expected_price=42&marker=827144"
+    },
     {
       "date": "2026-12-24",
       "at": "2026-12-24T18:47:50+01:00",
