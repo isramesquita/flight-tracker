@@ -255,5 +255,25 @@
     "departureDate": "2027-02-12",
     "total": 92,
     "sentAt": "2026-12-24"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "SDU",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-02-10",
+    "total": 880,
+    "sentAt": "2026-12-24"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "SDU",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-02-10",
+    "total": 896,
+    "sentAt": "2026-12-24"
   }
 ]
