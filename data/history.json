@@ -25,6 +25,11 @@
         "date": "2026-12-25",
         "price": 74,
         "bookingType": "separate"
+      },
+      {
+        "date": "2026-12-26",
+        "price": 98,
+        "bookingType": "separate"
       }
     ],
     "londres": [
@@ -50,6 +55,11 @@
       },
       {
         "date": "2026-12-25",
+        "price": 78,
+        "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-26",
         "price": 78,
         "bookingType": "roundtrip"
       }
