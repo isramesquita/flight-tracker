@@ -305,5 +305,34 @@
     "departureDate": "2027-01-28",
     "total": 95,
     "sentAt": "2026-12-25"
+  },
+  {
+    "alertId": "explorar",
+    "origin": "BUD",
+    "destination": "TSF",
+    "cityDestination": "VCE",
+    "departureDate": "2027-01-15",
+    "total": 56,
+    "sentAt": "2026-12-26"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-04-09",
+    "total": 885,
+    "sentAt": "2026-12-26"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-02-10",
+    "total": 892,
+    "sentAt": "2026-12-26"
   }
 ]
