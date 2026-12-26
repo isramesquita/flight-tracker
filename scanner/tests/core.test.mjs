@@ -6,9 +6,11 @@ import {
   diffNights,
   getWeekday,
   getHourFromIso,
+  listDatesInRange,
   listMonthsInRange,
   getViennaToday,
 } from '../lib/date.mjs';
+import { getQueryPeriods, scanAlert } from '../index.mjs';
 import {
   buildAirportsMap,
   computeGroundCost,
@@ -44,6 +46,19 @@ test('date helpers handle Vienna DST transition safely', () => {
     '2026-12',
     '2027-01',
     '2027-02',
+  ]);
+  assert.deepEqual(listDatesInRange('2027-02-10', '2027-02-11'), [
+    '2027-02-10',
+    '2027-02-11',
+  ]);
+  assert.deepEqual(getQueryPeriods('2027-02-14', '2027-02-16'), [
+    '2027-02-14',
+    '2027-02-15',
+    '2027-02-16',
+  ]);
+  assert.deepEqual(getQueryPeriods('2027-02-01', '2027-03-15'), [
+    '2027-02',
+    '2027-03',
   ]);
   assert.match(getViennaToday(new Date('2026-12-21T23:30:00Z')), /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(getViennaToday(new Date('2026-12-21T23:30:00Z')), '2026-12-22');
@@ -355,4 +370,77 @@ test('buildSeparateOffers crosses one-way legs and respects allowOpenJaw', () =>
   });
   assert.equal(ranked[0].total, 70);
   assert.equal(ranked[0].bookingType, 'separate');
+});
+
+test('scanAlert queries exact event dates and falls back from BSL to EAP when empty', async () => {
+  const calls = [];
+  const fakeApi = {
+    async fetchPricesForDates(params) {
+      calls.push(params);
+      if (params.oneWay && params.origin === 'BUD' && params.destination === 'EAP' && params.departureAt === '2027-02-11') {
+        return [
+          {
+            origin: 'BUD',
+            destination: 'BSL',
+            departureAt: '2027-02-11T06:45:00+01:00',
+            price: 28,
+            airline: 'W6',
+            transfers: 0,
+            url: 'https://aviasales.com/out-basel',
+          },
+        ];
+      }
+      if (params.oneWay && params.origin === 'EAP' && params.destination === 'BUD' && params.departureAt === '2027-02-15') {
+        return [
+          {
+            origin: 'BSL',
+            destination: 'BUD',
+            departureAt: '2027-02-15T18:40:00+01:00',
+            price: 28,
+            airline: 'U2',
+            transfers: 0,
+            url: 'https://aviasales.com/ret-basel',
+          },
+        ];
+      }
+      return [];
+    },
+    async fetchGroupedPrices() {
+      return [];
+    },
+    async fetchExplorePrices() {
+      return [];
+    },
+  };
+
+  const eventAlert = {
+    id: 'hyroxbasel',
+    name: 'HYROX Basel',
+    type: 'evento',
+    origins: ['BUD'],
+    destinations: ['BSL'],
+    windowMode: 'datas',
+    dateFrom: '2027-02-10',
+    dateTo: '2027-02-11',
+    retFrom: '2027-02-14',
+    retTo: '2027-02-16',
+    costMode: 'origem',
+    tripMode: 'both',
+    allowOpenJaw: true,
+    ceiling: 120,
+  };
+
+  const res = await scanAlert({
+    alert: eventAlert,
+    api: fakeApi,
+    airportsMap,
+    today: '2026-12-26',
+    history: { daily: {}, findings: [] },
+  });
+
+  assert.ok(calls.some((c) => c.departureAt === '2027-02-10' && c.destination === 'BSL'));
+  assert.ok(calls.some((c) => c.departureAt === '2027-02-11' && c.destination === 'EAP'));
+  assert.equal(res.status, 'ok');
+  assert.equal(res.best?.total, 86); // 28 + 28 + 30 (BUD)
+  assert.equal(res.best?.bookingType, 'separate');
 });

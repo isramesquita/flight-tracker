@@ -76,6 +76,25 @@ test('filterNewAlerts deduplicates ±2 days unless price drops >= 10%', () => {
     today,
   });
   assert.equal(r3.fresh.length, 1);
+
+  // Outro aeroporto de Londres (LGW em vez de LTN) na mesma janela ±2d e preço similar -> suprimido como LON
+  const r4 = filterNewAlerts({
+    candidates: [
+      {
+        alertId: 'londres',
+        origin: 'PRG',
+        destination: 'LGW',
+        returnOrigin: 'LGW',
+        returnDestination: 'PRG',
+        departureDate: '2027-01-16',
+        total: 96,
+      },
+    ],
+    notified,
+    today,
+  });
+  assert.equal(r4.fresh.length, 0);
+  assert.equal(r4.skipped.length, 1);
 });
 
 test('filterNewAlerts handles explore 30-day rule and 10% drop', () => {

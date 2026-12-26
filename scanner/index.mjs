@@ -6,6 +6,7 @@ import {
   getAlertWindow,
   getViennaNowIso,
   getViennaToday,
+  listDatesInRange,
   listMonthsInRange,
   diffNights,
 } from './lib/date.mjs';
@@ -89,10 +90,42 @@ async function mapWithConcurrency(items, limit, fn) {
   return results;
 }
 
+const EVENT_CITY_FALLBACK = {
+  BSL: 'EAP',
+};
+
+/**
+ * Para eventos com janela curta (<= 7 dias), consulta cada data exata (YYYY-MM-DD)
+ * para não perder as datas do evento dentro do limit=100 do mês inteiro.
+ */
+export function getQueryPeriods(fromDate, toDate) {
+  if (!fromDate || !toDate) return [''];
+  if (diffNights(fromDate, toDate) <= 7) {
+    const dates = listDatesInRange(fromDate, toDate, 8);
+    if (dates.length > 0) return dates;
+  }
+  return listMonthsInRange(fromDate, toDate).slice(0, 2);
+}
+
+async function fetchWithEventFallback(api, params, isEvent) {
+  const raw = await api.fetchPricesForDates(params);
+  if (raw.length > 0 || !isEvent) return raw;
+
+  const altOrig = EVENT_CITY_FALLBACK[params.origin];
+  const altDest = EVENT_CITY_FALLBACK[params.destination];
+  if (!altOrig && !altDest) return raw;
+
+  return api.fetchPricesForDates({
+    ...params,
+    origin: altOrig || params.origin,
+    destination: altDest || params.destination,
+  });
+}
+
 /**
  * Executa a busca e avaliação de um alerta específico.
  */
-async function scanAlert({ alert, api, airportsMap, today, history }) {
+export async function scanAlert({ alert, api, airportsMap, today, history }) {
   const win = getAlertWindow(alert, today);
   if (win.expired) {
     return { status: 'expired', offers: [], monthly: [], errors: [], best: null };
@@ -143,11 +176,12 @@ async function scanAlert({ alert, api, airportsMap, today, history }) {
   const retLegs = [];
   const monthlyByMonth = new Map();
 
-  // Na v3, omitir departure_at com limit=100 traz os mais baratos de todo o horizonte
-  // (em evento com datas fixas, filtramos direto pelos meses da janela para maior precisão).
+  // Na v3, omitir departure_at com limit=100 traz os mais baratos de todo o horizonte;
+  // em evento com datas fixas, consultamos por data exata (janela <= 7d) ou mês para evitar
+  // que tarifas de outros dias do mês ocupem o limit=100.
   const isEvent = alert.windowMode === 'datas';
-  const depMonths = isEvent ? listMonthsInRange(win.depFrom, win.depTo).slice(0, 2) : [''];
-  const retMonths = isEvent ? listMonthsInRange(win.retFrom, win.retTo).slice(0, 2) : [''];
+  const depPeriods = isEvent ? getQueryPeriods(win.depFrom, win.depTo) : [''];
+  const retPeriods = isEvent ? getQueryPeriods(win.retFrom, win.retTo) : [''];
 
   const pairs = [];
   for (const origin of alert.origins || []) {
@@ -161,22 +195,26 @@ async function scanAlert({ alert, api, airportsMap, today, history }) {
   // 1) Roundtrip combinadas
   if (tripMode === 'both' || tripMode === 'roundtrip') {
     for (const [origin, destination] of pairs) {
-      for (const month of depMonths) {
+      for (const depPeriod of depPeriods) {
         jobs.push(async () => {
           try {
-            const raw = await api.fetchPricesForDates({
-              origin,
-              destination,
-              departureAt: month,
-              oneWay: false,
-              limit: 100,
-            });
+            const raw = await fetchWithEventFallback(
+              api,
+              {
+                origin,
+                destination,
+                departureAt: depPeriod,
+                oneWay: false,
+                limit: 100,
+              },
+              isEvent
+            );
             for (const item of raw) {
               if (!filterRoundtrip(item, alert, today)) continue;
               roundtripOffers.push(enrichRoundtripOffer(item, alert, airportsMap));
             }
           } catch (err) {
-            errors.push(`RT ${origin}→${destination}${month ? ` (${month})` : ''}: ${err.message}`);
+            errors.push(`RT ${origin}→${destination}${depPeriod ? ` (${depPeriod})` : ''}: ${err.message}`);
           }
         });
       }
@@ -186,40 +224,48 @@ async function scanAlert({ alert, api, airportsMap, today, history }) {
   // 2) Pernas separadas (só-ida + só-volta)
   if (tripMode === 'both' || tripMode === 'separate') {
     for (const [origin, destination] of pairs) {
-      for (const month of depMonths) {
+      for (const depPeriod of depPeriods) {
         jobs.push(async () => {
           try {
-            const rawOut = await api.fetchPricesForDates({
-              origin,
-              destination,
-              departureAt: month,
-              oneWay: true,
-              limit: 100,
-            });
+            const rawOut = await fetchWithEventFallback(
+              api,
+              {
+                origin,
+                destination,
+                departureAt: depPeriod,
+                oneWay: true,
+                limit: 100,
+              },
+              isEvent
+            );
             for (const leg of rawOut) {
               if (filterLeg(leg, alert, today, 'out')) outLegs.push(leg);
             }
           } catch (err) {
-            errors.push(`OW ida ${origin}→${destination}${month ? ` (${month})` : ''}: ${err.message}`);
+            errors.push(`OW ida ${origin}→${destination}${depPeriod ? ` (${depPeriod})` : ''}: ${err.message}`);
           }
         });
       }
 
-      for (const month of retMonths) {
+      for (const retPeriod of retPeriods) {
         jobs.push(async () => {
           try {
-            const rawRet = await api.fetchPricesForDates({
-              origin: destination,
-              destination: origin,
-              departureAt: month,
-              oneWay: true,
-              limit: 100,
-            });
+            const rawRet = await fetchWithEventFallback(
+              api,
+              {
+                origin: destination,
+                destination: origin,
+                departureAt: retPeriod,
+                oneWay: true,
+                limit: 100,
+              },
+              isEvent
+            );
             for (const leg of rawRet) {
               if (filterLeg(leg, alert, today, 'ret')) retLegs.push(leg);
             }
           } catch (err) {
-            errors.push(`OW volta ${destination}→${origin}${month ? ` (${month})` : ''}: ${err.message}`);
+            errors.push(`OW volta ${destination}→${origin}${retPeriod ? ` (${retPeriod})` : ''}: ${err.message}`);
           }
         });
       }
@@ -519,7 +565,12 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('Scanner falhou:', err);
-  process.exit(1);
-});
+const isMainModule =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMainModule) {
+  main().catch((err) => {
+    console.error('Scanner falhou:', err);
+    process.exit(1);
+  });
+}

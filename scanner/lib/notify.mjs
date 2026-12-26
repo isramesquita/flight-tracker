@@ -31,13 +31,26 @@ function stopsLabel(transfers) {
   return transfers === 1 ? '1 escala' : `${transfers} escalas`;
 }
 
+const AIRPORT_CITY_GROUPS = {
+  LHR: 'LON',
+  LGW: 'LON',
+  LTN: 'LON',
+  LCY: 'LON',
+};
+
+function normalizeDedupAirport(code) {
+  const upper = String(code || '').toUpperCase();
+  return AIRPORT_CITY_GROUPS[upper] || upper;
+}
+
 /**
  * Filtra candidatos que realmente merecem virar aviso no Telegram.
  *
  * Regras:
- * - Alertas curta / longa / evento: mesma rota (alertId + origem + destino + retorno)
- *   com data de ida dentro de ±2 dias nos últimos 14 dias é suprimida,
- *   a menos que total <= 90% do menor preço já avisado para aquela janela.
+ * - Alertas curta / longa / evento: mesma rota (alertId + origem + destino + retorno,
+ *   agrupando aeroportos da mesma cidade como Londres -> LON) com data de ida dentro de
+ *   ±2 dias nos últimos 14 dias é suprimida, a menos que total <= 90% do menor preço já
+ *   avisado para aquela janela.
  * - Alerta explorar: mesma cidade destino nos últimos 30 dias é suprimida,
  *   a menos que total <= 90% do último preço avisado.
  */
@@ -69,13 +82,23 @@ export function filterNewAlerts({ candidates, notified = [], today, isExplore = 
     }
 
     const depDate = toDateOnly(cand.departureDate || cand.departureAt);
+    const candOrig = normalizeDedupAirport(cand.origin);
+    const candDest = normalizeDedupAirport(cand.destination);
+    const candRetOrig = normalizeDedupAirport(cand.returnOrigin || cand.destination);
+    const candRetDest = normalizeDedupAirport(cand.returnDestination || cand.origin);
+
     const matches = notified.filter((n) => {
       if (n.alertId !== cand.alertId) return false;
-      if (n.origin !== cand.origin || n.destination !== cand.destination) return false;
-      if ((n.returnOrigin || n.destination) !== (cand.returnOrigin || cand.destination)) {
+      if (
+        normalizeDedupAirport(n.origin) !== candOrig ||
+        normalizeDedupAirport(n.destination) !== candDest
+      ) {
         return false;
       }
-      if ((n.returnDestination || n.origin) !== (cand.returnDestination || cand.origin)) {
+      if (normalizeDedupAirport(n.returnOrigin || n.destination) !== candRetOrig) {
+        return false;
+      }
+      if (normalizeDedupAirport(n.returnDestination || n.origin) !== candRetDest) {
         return false;
       }
       const ageDays = diffNights(toDateOnly(n.sentAt), today);

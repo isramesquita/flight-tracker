@@ -140,6 +140,27 @@ export function listMonthsInRange(fromDate, toDate) {
 }
 
 /**
+ * Lista todas as datas civis YYYY-MM-DD em [fromDate, toDate] até o limite `maxDays`.
+ * @param {string} fromDate
+ * @param {string} toDate
+ * @param {number} [maxDays]
+ * @returns {string[]}
+ */
+export function listDatesInRange(fromDate, toDate, maxDays = 14) {
+  const from = toDateOnly(fromDate);
+  const to = toDateOnly(toDate);
+  if (!from || !to || from > to) return [];
+
+  const totalDays = diffNights(from, to) + 1;
+  const count = Math.min(totalDays, maxDays);
+  const dates = [];
+  for (let i = 0; i < count; i += 1) {
+    dates.push(addDays(from, i));
+  }
+  return dates;
+}
+
+/**
  * Calcula janela efetiva de ida e volta para um alerta.
  * @param {any} alert
  * @param {string} today
