@@ -374,5 +374,25 @@
     "departureDate": "2027-02-04",
     "total": 86,
     "sentAt": "2026-12-26"
+  },
+  {
+    "alertId": "londres",
+    "origin": "PRG",
+    "destination": "LGW",
+    "returnOrigin": "LTN",
+    "returnDestination": "VIE",
+    "departureDate": "2027-01-15",
+    "total": 88,
+    "sentAt": "2026-12-27"
+  },
+  {
+    "alertId": "amxbx419h",
+    "origin": "LIS",
+    "destination": "VIE",
+    "returnOrigin": "VIE",
+    "returnDestination": "LIS",
+    "departureDate": "2027-01-29",
+    "total": 91,
+    "sentAt": "2026-12-27"
   }
 ]
