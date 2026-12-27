@@ -121,6 +121,11 @@
         "date": "2026-12-26",
         "price": 54,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-27",
+        "price": 54,
+        "bookingType": "roundtrip"
       }
     ],
     "rio": [
@@ -148,6 +153,11 @@
         "date": "2026-12-26",
         "price": 833,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-27",
+        "price": 846,
+        "bookingType": "roundtrip"
       }
     ],
     "auckland": [
@@ -170,10 +180,32 @@
         "date": "2026-12-26",
         "price": 1547,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-27",
+        "price": 1549,
+        "bookingType": "roundtrip"
       }
     ]
   },
   "findings": [
+    {
+      "date": "2026-12-27",
+      "at": "2026-12-27T18:24:51+01:00",
+      "alertId": "rio",
+      "alertName": "Rio",
+      "total": 878,
+      "origin": "VIE",
+      "destination": "GIG",
+      "returnOrigin": "GIG",
+      "returnDestination": "LIS",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-03-30",
+      "returnDate": "2027-04-17",
+      "url": "https://www.aviasales.com/search/VIE3003RIO1?t=IB18063900001806429000000950VIEMADGIG_02854152c0607e3a02994c0cd192a568_40382&search_date=24122026&expected_price_uuid=01a2a770-c71f-8030-a094-3e6128262d18&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=hwsagwYXovtsJRE0YD6c0g&expected_price_source=share&expected_price_currency=eur&expected_price=455&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/RIO1704LIS1?t=G318079488001807998000000580GIGLIS_b84ce0c283e78f13c4a189511dbb2ffb_31801&search_date=27122026&expected_price_uuid=01a2b7fb-f07b-8031-6211-8d4809139855&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=GTGIJxiOvhCNS_eSFjlq1g&expected_price_source=share&expected_price_currency=eur&expected_price=363&marker=827144"
+    },
     {
       "date": "2026-12-27",
       "at": "2026-12-27T14:56:05+01:00",

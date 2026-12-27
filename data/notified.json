@@ -394,5 +394,15 @@
     "departureDate": "2027-01-29",
     "total": 91,
     "sentAt": "2026-12-27"
+  },
+  {
+    "alertId": "rio",
+    "origin": "VIE",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-03-30",
+    "total": 878,
+    "sentAt": "2026-12-27"
   }
 ]
