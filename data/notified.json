@@ -444,5 +444,35 @@
     "departureDate": "2027-02-04",
     "total": 85,
     "sentAt": "2026-12-28"
+  },
+  {
+    "alertId": "rio",
+    "origin": "OPO",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "OPO",
+    "departureDate": "2027-02-22",
+    "total": 806,
+    "sentAt": "2026-12-28"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-04-05",
+    "total": 847,
+    "sentAt": "2026-12-28"
+  },
+  {
+    "alertId": "rio",
+    "origin": "LIS",
+    "destination": "GIG",
+    "returnOrigin": "GIG",
+    "returnDestination": "LIS",
+    "departureDate": "2027-02-22",
+    "total": 887,
+    "sentAt": "2026-12-28"
   }
 ]
