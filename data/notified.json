@@ -474,5 +474,35 @@
     "departureDate": "2027-02-22",
     "total": 887,
     "sentAt": "2026-12-28"
+  },
+  {
+    "alertId": "portugal",
+    "origin": "VIE",
+    "destination": "OPO",
+    "returnOrigin": "OPO",
+    "returnDestination": "PRG",
+    "departureDate": "2027-01-14",
+    "total": 94,
+    "sentAt": "2026-12-29"
+  },
+  {
+    "alertId": "londres",
+    "origin": "PRG",
+    "destination": "LTN",
+    "returnOrigin": "LTN",
+    "returnDestination": "BUD",
+    "departureDate": "2027-01-22",
+    "total": 80,
+    "sentAt": "2026-12-29"
+  },
+  {
+    "alertId": "londres",
+    "origin": "PRG",
+    "destination": "LGW",
+    "returnOrigin": "LTN",
+    "returnDestination": "BUD",
+    "departureDate": "2027-01-22",
+    "total": 84,
+    "sentAt": "2026-12-29"
   }
 ]
