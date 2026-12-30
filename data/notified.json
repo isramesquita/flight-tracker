@@ -544,5 +544,15 @@
     "departureDate": "2027-02-19",
     "total": 863,
     "sentAt": "2026-12-30"
+  },
+  {
+    "alertId": "londres",
+    "origin": "PRG",
+    "destination": "LGW",
+    "returnOrigin": "LGW",
+    "returnDestination": "PRG",
+    "departureDate": "2027-01-15",
+    "total": 76,
+    "sentAt": "2026-12-31"
   }
 ]

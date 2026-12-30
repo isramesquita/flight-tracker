@@ -50,6 +50,11 @@
         "date": "2026-12-30",
         "price": 93,
         "bookingType": "separate"
+      },
+      {
+        "date": "2026-12-31",
+        "price": 104,
+        "bookingType": "separate"
       }
     ],
     "londres": [
@@ -102,6 +107,11 @@
         "date": "2026-12-30",
         "price": 73,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-31",
+        "price": 73,
+        "bookingType": "roundtrip"
       }
     ],
     "amxbx419h": [
@@ -137,6 +147,11 @@
       },
       {
         "date": "2026-12-30",
+        "price": 101,
+        "bookingType": "separate"
+      },
+      {
+        "date": "2026-12-31",
         "price": 101,
         "bookingType": "separate"
       }
@@ -279,6 +294,23 @@
     ]
   },
   "findings": [
+    {
+      "date": "2026-12-31",
+      "at": "2026-12-31T00:59:25+01:00",
+      "alertId": "londres",
+      "alertName": "Londres",
+      "total": 76,
+      "origin": "PRG",
+      "destination": "LGW",
+      "returnOrigin": "LGW",
+      "returnDestination": "PRG",
+      "isOpenJaw": false,
+      "bookingType": "separate",
+      "departureDate": "2027-01-15",
+      "returnDate": "2027-01-18",
+      "url": "https://www.aviasales.com/search/PRG1501LGW1?t=W918000372001800041400000130PRGLGW_c8bbbbac1cda2f86bcd3d28a4d3613dd_2289&search_date=29122026&expected_price_uuid=01a2c41c-743b-8031-2908-73de963c135e&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=lZ8PpXIExTQ8A_liu4mmig&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=26&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LGW1801PRG1?t=W918002544001800265200000120LGWPRG_70903e1fa656e0862ebd6c2d6b1cec0e_2651&search_date=30122026&expected_price_uuid=01a2c88f-326f-8030-2607-1efb36a9221c&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=m9uOvUEebrR1ozK8PJ3EFw&origin_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=30&marker=827144"
+    },
     {
       "date": "2026-12-30",
       "at": "2026-12-30T19:30:11+01:00",
