@@ -181,6 +181,11 @@
         "date": "2026-12-29",
         "price": 64,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-30",
+        "price": 73,
+        "bookingType": "roundtrip"
       }
     ],
     "rio": [
@@ -223,6 +228,11 @@
         "date": "2026-12-29",
         "price": 806,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-30",
+        "price": 806,
+        "bookingType": "roundtrip"
       }
     ],
     "auckland": [
@@ -260,10 +270,66 @@
         "date": "2026-12-29",
         "price": 1553,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-30",
+        "price": 1475,
+        "bookingType": "roundtrip"
       }
     ]
   },
   "findings": [
+    {
+      "date": "2026-12-30",
+      "at": "2026-12-30T19:30:11+01:00",
+      "alertId": "rio",
+      "alertName": "Rio",
+      "total": 863,
+      "origin": "LIS",
+      "destination": "GIG",
+      "returnOrigin": "GIG",
+      "returnDestination": "LIS",
+      "isOpenJaw": false,
+      "bookingType": "roundtrip",
+      "departureDate": "2027-02-19",
+      "returnDate": "2027-03-05",
+      "url": "https://www.aviasales.com/search/LIS1902RIO05031?t=TP18030276001803074100000955LISOPOGIG18042057001804251300000580GIGLIS_9f17ec9aab66615da308bb2d987b2789_64699&search_date=30122026&expected_price_uuid=01a2c5d1-f0e5-8031-2c35-4da024a9eb1c&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=B-G1iL4KPqR9sEK5ovn5Yg&expected_price_source=share&expected_price_currency=eur&expected_price=743&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LIS1902RIO05031?t=TP18030276001803074100000955LISOPOGIG18042057001804251300000580GIGLIS_9f17ec9aab66615da308bb2d987b2789_64699&search_date=30122026&expected_price_uuid=01a2c5d1-f0e5-8031-2c35-4da024a9eb1c&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=B-G1iL4KPqR9sEK5ovn5Yg&expected_price_source=share&expected_price_currency=eur&expected_price=743&marker=827144"
+    },
+    {
+      "date": "2026-12-30",
+      "at": "2026-12-30T19:30:11+01:00",
+      "alertId": "rio",
+      "alertName": "Rio",
+      "total": 861,
+      "origin": "VIE",
+      "destination": "GIG",
+      "returnOrigin": "GIG",
+      "returnDestination": "LIS",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-04-02",
+      "returnDate": "2027-04-17",
+      "url": "https://www.aviasales.com/search/VIE0204RIO1?t=KL18066582001806695100000915VIEAMSGIG_cb9f1dd46a17afc55b812d02caa676f7_38626&search_date=30122026&expected_price_uuid=01a2c735-9e1e-8030-e09f-791c23c56677&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=OgDuE-fiYLbGutr95W_-Yw&expected_price_source=share&expected_price_currency=eur&expected_price=437&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/RIO1704LIS1?t=G318079488001807998000000580GIGLIS_b84ce0c283e78f13c4a189511dbb2ffb_31801&search_date=27122026&expected_price_uuid=01a2b7fb-f07b-8031-6211-8d4809139855&static_fare_key=TY%7CP1%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=GTGIJxiOvhCNS_eSFjlq1g&expected_price_source=share&expected_price_currency=eur&expected_price=364&marker=827144"
+    },
+    {
+      "date": "2026-12-30",
+      "at": "2026-12-30T19:30:11+01:00",
+      "alertId": "rio",
+      "alertName": "Rio",
+      "total": 860,
+      "origin": "LIS",
+      "destination": "SDU",
+      "returnOrigin": "GIG",
+      "returnDestination": "LIS",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-02-24",
+      "returnDate": "2027-03-11",
+      "url": "https://www.aviasales.com/search/LIS2402RIO1?t=LA18034785001803547200001325LISMADGRUSDU_5b09ff715b333ec1c06588468056d72f_32678&search_date=29122026&expected_price_uuid=01a2c01a-39c4-8030-2ec2-594785034c42&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=ocI1sNP7SVFKaGE46P2JHA&expected_price_source=share&expected_price_currency=eur&expected_price=374&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/RIO1103LIS1?t=LA18047670001804832400000910GIGGRULIS_8889b64ed900786e2da783b5d57bc216_31899&search_date=29122026&expected_price_uuid=01a2c364-214f-8040-a38a-f0114595d50a&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=zQAqxmJVwLAM1uRmQZC37g&expected_price_source=share&expected_price_currency=eur&expected_price=366&marker=827144"
+    },
     {
       "date": "2026-12-30",
       "at": "2026-12-30T15:41:12+01:00",
