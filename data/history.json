@@ -100,7 +100,7 @@
       },
       {
         "date": "2026-12-30",
-        "price": 74,
+        "price": 73,
         "bookingType": "roundtrip"
       }
     ],
@@ -264,6 +264,23 @@
     ]
   },
   "findings": [
+    {
+      "date": "2026-12-30",
+      "at": "2026-12-30T15:41:12+01:00",
+      "alertId": "londres",
+      "alertName": "Londres",
+      "total": 73,
+      "origin": "PRG",
+      "destination": "LGW",
+      "returnOrigin": "LGW",
+      "returnDestination": "PRG",
+      "isOpenJaw": false,
+      "bookingType": "roundtrip",
+      "departureDate": "2027-02-04",
+      "returnDate": "2027-02-07",
+      "url": "https://www.aviasales.com/search/PRG0402LGW07021?t=W918017823001801785300000110PRGLGW18020283001802039100000120LGWPRG_2561b7da124bb42497635c9bcd0d2740_4652&search_date=30122026&expected_price_uuid=01a2c754-0521-8031-6695-466947f2831e&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=UDUdEYCt0SFE3RJZee-dvA&origin_airports=1&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=53&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/PRG0402LGW07021?t=W918017823001801785300000110PRGLGW18020283001802039100000120LGWPRG_2561b7da124bb42497635c9bcd0d2740_4652&search_date=30122026&expected_price_uuid=01a2c754-0521-8031-6695-466947f2831e&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=UDUdEYCt0SFE3RJZee-dvA&origin_airports=1&destination_airports=0&expected_price_source=share&expected_price_currency=eur&expected_price=53&marker=827144"
+    },
     {
       "date": "2026-12-29",
       "at": "2026-12-29T16:25:19+01:00",
