@@ -201,6 +201,11 @@
         "date": "2026-12-30",
         "price": 73,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-31",
+        "price": 69,
+        "bookingType": "roundtrip"
       }
     ],
     "rio": [
@@ -248,6 +253,11 @@
         "date": "2026-12-30",
         "price": 806,
         "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-31",
+        "price": 806,
+        "bookingType": "roundtrip"
       }
     ],
     "auckland": [
@@ -289,6 +299,11 @@
       {
         "date": "2026-12-30",
         "price": 1475,
+        "bookingType": "roundtrip"
+      },
+      {
+        "date": "2026-12-31",
+        "price": 1478,
         "bookingType": "roundtrip"
       }
     ]
