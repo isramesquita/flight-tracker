@@ -1,5 +1,15 @@
 [
   {
+    "at": "2027-01-02T01:05:30+01:00",
+    "group": "curtas",
+    "durationMs": 2903,
+    "alertsChecked": 4,
+    "findingsCount": 1,
+    "errorCount": 0,
+    "errors": [],
+    "isMock": false
+  },
+  {
     "at": "2027-01-01T19:54:01+01:00",
     "group": "longas",
     "durationMs": 8669,
@@ -285,16 +295,6 @@
     "durationMs": 1702,
     "alertsChecked": 4,
     "findingsCount": 1,
-    "errorCount": 0,
-    "errors": [],
-    "isMock": false
-  },
-  {
-    "at": "2026-12-23T00:30:55+01:00",
-    "group": "curtas",
-    "durationMs": 2830,
-    "alertsChecked": 4,
-    "findingsCount": 2,
     "errorCount": 0,
     "errors": [],
     "isMock": false

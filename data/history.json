@@ -60,6 +60,11 @@
         "date": "2027-01-01",
         "price": 89,
         "bookingType": "separate"
+      },
+      {
+        "date": "2027-01-02",
+        "price": 90,
+        "bookingType": "separate"
       }
     ],
     "londres": [
@@ -122,6 +127,11 @@
         "date": "2027-01-01",
         "price": 74,
         "bookingType": "separate"
+      },
+      {
+        "date": "2027-01-02",
+        "price": 74,
+        "bookingType": "separate"
       }
     ],
     "amxbx419h": [
@@ -168,6 +178,11 @@
       {
         "date": "2027-01-01",
         "price": 101,
+        "bookingType": "separate"
+      },
+      {
+        "date": "2027-01-02",
+        "price": 114,
         "bookingType": "separate"
       }
     ],
@@ -339,6 +354,23 @@
     ]
   },
   "findings": [
+    {
+      "date": "2027-01-02",
+      "at": "2027-01-02T01:05:30+01:00",
+      "alertId": "portugal",
+      "alertName": "Portugal",
+      "total": 97,
+      "origin": "VIE",
+      "destination": "OPO",
+      "returnOrigin": "OPO",
+      "returnDestination": "VIE",
+      "isOpenJaw": false,
+      "bookingType": "separate",
+      "departureDate": "2027-01-22",
+      "returnDate": "2027-01-24",
+      "url": "https://www.aviasales.com/search/VIE2201OPO1?t=FR18006450001800661800000340VIEBGYOPO_271f2b64a69e47d8880ae3aba5448ac0_5325&search_date=01012027&expected_price_uuid=01a2d2d6-f269-8030-e8bb-14a02dcbaa8e&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=4XVCjQlZ_UVR9YOCI9eXJQ&expected_price_source=share&expected_price_currency=eur&expected_price=60&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/OPO2401VIE1?t=FR18007722001800787500000195OPOVIE_b8e8ab6a585f095e1a3a09e2fb6ccaef_3204&search_date=28122026&expected_price_uuid=01a2bcc5-4c88-8030-68a6-fd9b66c97dde&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=BE9LYNe8Y3nV_hE4L3tW2Q&expected_price_source=share&expected_price_currency=eur&expected_price=37&marker=827144"
+    },
     {
       "date": "2026-12-31",
       "at": "2026-12-31T00:59:25+01:00",
