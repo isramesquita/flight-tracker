@@ -63,7 +63,7 @@
       },
       {
         "date": "2027-01-02",
-        "price": 90,
+        "price": 86,
         "bookingType": "separate"
       }
     ],
@@ -354,6 +354,40 @@
     ]
   },
   "findings": [
+    {
+      "date": "2027-01-02",
+      "at": "2027-01-02T15:01:09+01:00",
+      "alertId": "portugal",
+      "alertName": "Portugal",
+      "total": 95,
+      "origin": "VIE",
+      "destination": "OPO",
+      "returnOrigin": "LIS",
+      "returnDestination": "BUD",
+      "isOpenJaw": true,
+      "bookingType": "separate",
+      "departureDate": "2027-01-14",
+      "returnDate": "2027-01-17",
+      "url": "https://www.aviasales.com/search/VIE1401OPO1?t=FR17999487001800135300003170VIECTAOPO_5a0c84c073ee4d07a710fc4b65c06b7f_3612&search_date=02012027&expected_price_uuid=01a2d474-0e13-8030-a1ec-e7288e74ab97&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=KDryauVIB4_vYNX2kpqVJA&expected_price_source=share&expected_price_currency=eur&expected_price=41&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/LIS1701BUD1?t=W618002148001800231900000225LISBUD_79907c485bc972858c6e84a16e2318ff_3440&search_date=02012027&expected_price_uuid=01a2d62a-312a-8031-6abe-63fc00696117&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=cihjGF14WWa99JEDAj2-dQ&expected_price_source=share&expected_price_currency=eur&expected_price=39&marker=827144"
+    },
+    {
+      "date": "2027-01-02",
+      "at": "2027-01-02T15:01:09+01:00",
+      "alertId": "portugal",
+      "alertName": "Portugal",
+      "total": 86,
+      "origin": "VIE",
+      "destination": "OPO",
+      "returnOrigin": "OPO",
+      "returnDestination": "VIE",
+      "isOpenJaw": false,
+      "bookingType": "separate",
+      "departureDate": "2027-01-21",
+      "returnDate": "2027-01-24",
+      "url": "https://www.aviasales.com/search/VIE2101OPO1?t=FR18005535001800740100003170VIECTAOPO_8354bbf74963571694301d73f4370e2b_4360&search_date=02012027&expected_price_uuid=01a2d596-623b-8031-6df7-b100f3f7d4c8&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=KDryauVIB4_vYNX2kpqVJA&expected_price_source=share&expected_price_currency=eur&expected_price=49&marker=827144",
+      "returnUrl": "https://www.aviasales.com/search/OPO2401VIE1?t=FR18007722001800787500000195OPOVIE_b8e8ab6a585f095e1a3a09e2fb6ccaef_3204&search_date=28122026&expected_price_uuid=01a2bcc5-4c88-8030-68a6-fd9b66c97dde&static_fare_key=TY%7CP0%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=BE9LYNe8Y3nV_hE4L3tW2Q&expected_price_source=share&expected_price_currency=eur&expected_price=37&marker=827144"
+    },
     {
       "date": "2027-01-02",
       "at": "2027-01-02T01:05:30+01:00",

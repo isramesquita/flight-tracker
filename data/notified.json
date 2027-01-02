@@ -564,5 +564,25 @@
     "departureDate": "2027-01-22",
     "total": 97,
     "sentAt": "2027-01-02"
+  },
+  {
+    "alertId": "portugal",
+    "origin": "VIE",
+    "destination": "OPO",
+    "returnOrigin": "OPO",
+    "returnDestination": "VIE",
+    "departureDate": "2027-01-21",
+    "total": 86,
+    "sentAt": "2027-01-02"
+  },
+  {
+    "alertId": "portugal",
+    "origin": "VIE",
+    "destination": "OPO",
+    "returnOrigin": "LIS",
+    "returnDestination": "BUD",
+    "departureDate": "2027-01-14",
+    "total": 95,
+    "sentAt": "2027-01-02"
   }
 ]
